@@ -1,1 +1,1 @@
-Welcome to the ci-framework wiki!
+Welcome to the documentation for Ci-Framework. This documentation is designed to help you get up and running with our project as quickly and smoothly as possible. We'll walk you through everything from setting up your development environment to understanding our code structure and contributing to the project.
