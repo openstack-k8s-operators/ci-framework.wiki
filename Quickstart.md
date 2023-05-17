@@ -44,24 +44,8 @@ Local environment setup success! VM IP: <ip>. Use 'ssh zuul@<ip>' to connect
 ```Bash
 ssh zuul@<ip>
 ```
-6. Create a new local-env.yml configuration file needed for ci-framework.
 
-```yaml
-cifmw_installyamls_repos: "{{ ansible_user_dir }}/src/install_yamls"
-cifmw_use_libvirt: true
-cifmw_use_crc: true
-cifmw_operator_build_push_registry: "default-route-openshift-image-registry.apps-crc.testing"
-cifmw_rhol_crc_use_installyamls: true
-cifmw_operator_build_meta_build: false
-cifmw_rhol_crc_config:
-  pull-secret-file: "{{ ansible_user_dir }}/pull-secret"
-pre_infra:
-  - name: Download needed tools
-    inventory: "{{ cifmw_installyamls_repos }}/devsetup/hosts"
-    type: playbook
-    source: "{{ cifmw_installyamls_repos }}/devsetup/download_tools.yaml"
-```
-7. Run the ci-framework
+6. Run the ci-framework
 
 Navigate to the ci-framework folder
 
