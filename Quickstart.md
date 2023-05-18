@@ -55,5 +55,5 @@ cd /home/zuul/src/ci-framework
 Run the ansible command
 
 ```Bash
-ansible-playbook -i localhost -c local -e @/home/zuul/src/ci-framework/scenarios/centos-9/local-env.yml deploy-edpm.yml -K
+ansible-playbook -i localhost -c local -e @/home/zuul/src/ci-framework/scenarios/centos-9/local-env.yml deploy-edpm.yml
 ```
