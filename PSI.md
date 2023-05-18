@@ -15,6 +15,28 @@ Currently ci-framework is running on CentOS stream 9. Minimal requirements are.
 * disk 100 G
 * cores 12
 
+To find a flavor satisfying preferred requirements 
+
+```
+openstack flavor list -c Name -c RAM -c Disk -c VCPUs -f value | awk '$2>64 && $3>100 && $4>12'
+
+```
+
+To find a Centos stream 9 image 
+
+```
+openstack image list | grep -i centos
+
+```
+
+To find less congested network 
+
+```
+openstack network list -c ID -c Name -f value |  awk '/cci_(11|12|[4-9])\$/ {{print  $1}}' |  xargs -n1 openstack ip availability show -f json |  jq -r '(.subnet_ip_availability[0].total_ips-.subnet_ip_availability[0].used_ips),.id' |  sed 'N;s/\\n/ /' |  sort -nr | head -n1 |  awk ' {{print  $NF}}' |  xargs -n1 openstack network show  -c name -f value 
+```
+
+Finally create a vm with valued you picked for the falvor/image/network/key-pair
+
 ```
 openstack server create --flavor ocp4-compute-large --image CentOS-Stream-9-latest --key-name rhos-jenkins --network provider_net_cci_6 --security-group default e2e-edpm-deployment
 ```
