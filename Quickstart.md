@@ -29,7 +29,8 @@ cd ci-framework
 ```
 3. Create a new VM by running:
 
-> Make sure to download the pull secret before running the following command.
+> Make sure to download a pull-secret file from https://cloud.redhat.com/openshift/create/local 
+and saving at <pull_secret_path> before running the following command
 
 ```Bash
 sudo make local_env_create CIFMW_LOCAL_ENV_PULL_SECRET_PATH=<pull_secret_path>
