@@ -32,7 +32,7 @@ openstack image list | grep -i centos
 To find less congested network 
 
 ```
-openstack network list -c ID -c Name -f value |  awk '/cci_(11|12|[4-9])\$/ {{print  $1}}' |  xargs -n1 openstack ip availability show -f json |  jq -r '(.subnet_ip_availability[0].total_ips-.subnet_ip_availability[0].used_ips),.id' |  sed 'N;s/\\n/ /' |  sort -nr | head -n1 |  awk ' {{print  $NF}}' |  xargs -n1 openstack network show  -c name -f value 
+openstack network list -c ID -c Name -f value |   awk -F '|' '{match($0, /(provider_[^ ]+)/, arr); print arr[1]}' |  xargs -n1 openstack ip availability show -f json |  jq -r '(.subnet_ip_availability[0].total_ips-.subnet_ip_availability[0].used_ips),.id' |  sed 'N;s/\\n/ /' |  sort -nr | head -n1 |  awk ' {{print  $NF}}' |  xargs -n1 openstack network show  -c name -f value 
 ```
 
 Finally create a vm with valued you picked for the falvor/image/network/key-pair
