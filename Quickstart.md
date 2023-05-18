@@ -1,6 +1,5 @@
+### _**Disclaimer: This project is under heavy development. Everything in this documentation is subject to change.**_
 
-bash
-Copy code
 ### Local Environment Setup
 
 In this section, you will learn how to set up your local development environment.
