@@ -5,8 +5,8 @@ Copy code
 
 In this section, you will learn how to set up your local development environment.
 
-⚠️ **Warning**
-For now, the ci-framework is only supported on CentOS machines. More platforms will be supported in the future.
+> ⚠️ **Warning**
+> For now, the ci-framework is only supported on CentOS machines. More platforms will be supported in the future.
 
 To set up your local dev environment, follow these steps. But first, you need to create and download a pull-secret.
 
