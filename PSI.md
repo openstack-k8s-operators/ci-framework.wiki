@@ -3,10 +3,10 @@
 ### Create a PSI instance
 
 ## Steps
-1. **Download <project name>-openrc.sh**
+1. **Download openrc.sh**
 
 ```
-source <project name>-openrc.sh
+source openrc.sh
 ```
 
 2. **Create VM**
@@ -21,7 +21,13 @@ openstack server create --flavor ocp4-compute-large --image CentOS-Stream-9-late
 
 3. **Obtain the instance IP**
 
-whit until 
+Wait until 
+
+```
+openstack server show e2e-edpm-deployment-1 -f value -c status
+```
+command returns "ACTIVE" and reveal the instance IP 
+
 ```
 openstack server show e2e-edpm-deployment -f value -c addresses
 ```
