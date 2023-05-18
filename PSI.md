@@ -46,3 +46,6 @@ sudo yum -y install  qemu-img qemu-kvm libguestfs libguestfs-tools-c wget pip
 python3 -m pip install --user ansible jmespath beautifulsoup4
 
 ```
+
+6. **Continue with quickstart**
+At this stage one can continue as described by the 
