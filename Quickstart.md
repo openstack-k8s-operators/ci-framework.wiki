@@ -7,7 +7,9 @@ In this section, you will learn how to set up your local development environment
 > ⚠️ **Warning**
 > For now, the ci-framework is only supported on CentOS machines. More platforms will be supported in the future.
 
-First, you need to create and download a pull-secret.
+## Pre-setup
+
+Create and download a pull-secret.
 
 ℹ️ To do so, please visit [this link](https://console.redhat.com/openshift/create/local).
 
