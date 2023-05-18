@@ -15,6 +15,8 @@ First, you need to create and download a pull-secret.
 #### Minimum Requirements
 
 - Minimum of 32 GB RAM
+- Dist storage: 120 GB 
+- 6 cpu
 
 ## Steps to Set Up Local Dev Environment
 
