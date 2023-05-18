@@ -48,4 +48,6 @@ python3 -m pip install --user ansible jmespath beautifulsoup4
 ```
 
 6. **Continue with quickstart**
-At this stage one can continue as described by the 
+
+Continue with ci-framework deplyment as described by the 
+https://github.com/openstack-k8s-operators/ci-framework/wiki/Quickstart
