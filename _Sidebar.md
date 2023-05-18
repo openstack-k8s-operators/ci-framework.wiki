@@ -1,4 +1,5 @@
 - [🛖 Home](Home)
+- [🔒 Requirements](Requirements)
 - [🧭 Quickstart](Quickstart)
 - [🔌 Artifacts and Logs](Artifacts-Logs)
 - [🧩 Structure](Structure)
