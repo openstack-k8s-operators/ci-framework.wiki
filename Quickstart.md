@@ -13,18 +13,13 @@ Create and download a pull-secret.
 
 ℹ️ To do so, please visit [this link](https://console.redhat.com/openshift/create/local).
 
-#### Minimum Requirements
-
-- Minimum of 32 GB RAM
-- Dist storage: 120 GB 
-- 6 cpu
-
 ## Steps to Set Up Local Dev Environment
 
 1. **Clone the Repository**
 
-   ```bash
-   git clone https://github.com/openstack-k8s-operators/ci-framework.git
+```bash
+git clone https://github.com/openstack-k8s-operators/ci-framework.git
+```
 
 2. **Move to the repository folder**
 
