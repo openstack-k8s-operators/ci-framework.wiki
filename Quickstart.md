@@ -1,52 +1,53 @@
-### Local environment setup
 
-In this section, you will be setting up your a dev environment for local development.
+bash
+Copy code
+### Local Environment Setup
 
-> **Warning**
-> For now, the ci-framework is only supported on CentOS machines.
-> More will follow
+In this section, you will learn how to set up your local development environment.
 
-To set up a local dev environment you will need to follow several steps.
-Before you can do so, you will need to create and download a pull-secret.
+⚠️ **Warning**
+For now, the ci-framework is only supported on CentOS machines. More platforms will be supported in the future.
 
-> To do so, head over to https://console.redhat.com/openshift/create/local
+To set up your local dev environment, follow these steps. But first, you need to create and download a pull-secret.
 
-#### Minimum requirements
+ℹ️ To do so, please visit [this link](https://console.redhat.com/openshift/create/local).
 
-- 32 gb of RAM minimum
+#### Minimum Requirements
 
-## Steps to set up local dev environment
+- Minimum of 32 GB RAM
 
-1. Clone the repository
+## Steps to Set Up Local Dev Environment
 
-```Bash
-git clone https://github.com/openstack-k8s-operators/ci-framework.git
-```
-2. Move to the repository folder
+1. **Clone the Repository**
+
+   ```bash
+   git clone https://github.com/openstack-k8s-operators/ci-framework.git
+
+2. **Move to the repository folder**
 
 ```Bash
 cd ci-framework
 ```
-3. Create a new VM by running:
+3. **Create a new VM by running**
 
-> Make sure to download a pull-secret file from https://cloud.redhat.com/openshift/create/local 
-and saving at <pull_secret_path> before running the following command
+Before running the following command, make sure to download a pull-secret file from [here](https://cloud.redhat.com/openshift/create/local) and save it at <pull_secret_path>.
 
 ```Bash
 sudo make local_env_create CIFMW_LOCAL_ENV_PULL_SECRET_PATH=<pull_secret_path>
 ```
-4. If all goes as expected, you should see the folling message
+4. **Verify the setup**
+If everything goes as expected, you should see the following message:
 
 ```Bash
 Local environment setup success! VM IP: <ip>. Use 'ssh zuul@<ip>' to connect
 ```
-5. Ssh into your newly created VM.
+5. **Ssh into the VM**
 
 ```Bash
 ssh zuul@<ip>
 ```
 
-6. Run the ci-framework
+6. **Run the ci-framework**
 
 Navigate to the ci-framework folder
 
