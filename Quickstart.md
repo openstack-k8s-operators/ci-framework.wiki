@@ -20,7 +20,7 @@ Before you can do so, you will need to create and download a pull-secret.
 1. Clone the repository
 
 ```Bash
-git clone git@github.com:openstack-k8s-operators/ci-framework.git
+git clone https://github.com/openstack-k8s-operators/ci-framework.git
 ```
 2. Move to the repository folder
 
