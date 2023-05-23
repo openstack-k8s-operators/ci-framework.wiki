@@ -9,9 +9,14 @@ In this section, you will learn how to set up your local development environment
 
 ## Pre-setup
 
+### OpenShift pull-secret
 Create and download a pull-secret.
 
 ℹ️ To do so, please visit [this link](https://console.redhat.com/openshift/create/local).
+
+### SSH Authorized keys
+Ensure you have `~/.ssh/authorized_keys` with, at least, your own public ssh key(s).
+This file will be injected as-is in the future virtual machine.
 
 ## Steps to Set Up Local Dev Environment
 
@@ -28,21 +33,30 @@ cd ci-framework
 ```
 3. **Create a new VM by running**
 
-Before running the following command, make sure to download a pull-secret file from [here](https://cloud.redhat.com/openshift/create/local) and save it at <pull_secret_path>.
+Before running the following command, make sure to download a pull-secret file from [here](https://cloud.redhat.com/openshift/create/local) and save it at `~/pull-secret`.
 
 ```Bash
-sudo make local_env_create CIFMW_LOCAL_ENV_PULL_SECRET_PATH=<pull_secret_path>
+make local_env_create LOCAL_ENV_OPTS="-K"
 ```
+ℹ️ The `-K` option is passed down to the `ansible-playbook` command directly. It will require your user password for `sudo` (wrapped in the `become` directives nested
+in the roles - please refer to the READMEs located in the used roles: libvirt_manager). Of course, if you have a NOPASSWD directive in your sudoers, you don't need
+to pass that option/parameter.
+
+ℹ️ You may want to check the local_env_vm role README in order to find all of the available parameters. You can then pass them as follow:
+```Bash
+make local_env_create LOCAL_ENV_OPTS="-K -e param_name='param_value' -e @my-custom-file.yml"
+```
+
 4. **Verify the setup**
 If everything goes as expected, you should see the following message:
 
 ```Bash
-Local environment setup success! VM IP: <ip>. Use 'ssh zuul@<ip>' to connect
+ "msg": "You may connect to your lab instance using *ssh cifmw-vm*.
 ```
 5. **Ssh into the VM**
 
 ```Bash
-ssh zuul@<ip>
+ssh cifmw-vm
 ```
 
 6. **Run the ci-framework**
@@ -55,5 +69,24 @@ cd /home/zuul/src/ci-framework
 Run the ansible command
 
 ```Bash
-ansible-playbook -i localhost -c local -e @/home/zuul/src/ci-framework/scenarios/centos-9/local-env.yml deploy-edpm.yml
+ansible-playbook -e @/home/zuul/src/ci-framework/scenarios/centos-9/local-env.yml deploy-edpm.yml
 ```
+
+## Cleaning the local_env VM
+
+Running the following commands will clean up the provisionned VM:
+```Bash
+virsh -c qemu:///system destroy cifmw-vm
+virsh -c qemu:///system undefine cifmw-vm
+rm -rf ~/ci-framework
+```
+
+## I want some details
+
+The `make` target will call `ansible-playbook` against the dev-local-env.yml playbook. This playbook will then:
+- create some directories located in `~/ci-framework`
+- fetch the latest CentOS Stream 9 image and store it in `~/ci-framework/images`
+- create a layered image based upon that CS9 image, and store i in `~/ci-framework/images`
+- bootstrap the VM, installing some softwares, configuring services and all
+- inject a block in your `~/.ssh/config` file for an easy access
+
