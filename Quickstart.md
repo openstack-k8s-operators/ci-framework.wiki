@@ -17,10 +17,6 @@ Create and download a pull-secret.
 
 ℹ️ To do so, please visit [this link](https://console.redhat.com/openshift/create/local).
 
-### SSH Authorized keys
-Ensure you have `~/.ssh/authorized_keys` with, at least, your own public ssh key(s).
-This file will be injected as-is in the future virtual machine.
-
 ## Steps to Set Up Local Dev Environment
 
 1. **Clone the Repository**
@@ -68,6 +64,8 @@ If everything goes as expected, you should see the following message:
 ssh cifmw-vm
 ```
 
+ℹ️ This is possible because your `~/.ssh/config` has a configuration block allowing an easy access to the VM.
+
 8. **Run the ci-framework**
 
 Navigate to the ci-framework folder
@@ -96,6 +94,7 @@ rm -rf ~/ci-framework
 
 The `make` target will call `ansible-playbook` against the dev-local-env.yml playbook. This playbook will then:
 - create some directories located in `~/ci-framework`
+- generate an ephemeral SSH keypair in `~/ci-framework/artifacts` and allow it in the VM
 - fetch the latest CentOS Stream 9 image and store it in `~/ci-framework/images`
 - create a layered image based upon that CS9 image, and store i in `~/ci-framework/images`
 - bootstrap the VM, installing some softwares, configuring services and all
