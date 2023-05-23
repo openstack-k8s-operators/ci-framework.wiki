@@ -9,6 +9,9 @@ In this section, you will learn how to set up your local development environment
 
 ## Pre-setup
 
+### Nested virtualization support
+Ensure you have nested virtualization support on your hardware. You can follow [this documentation](https://docs.fedoraproject.org/en-US/quick-docs/using-nested-virtualization-in-kvm/).
+
 ### OpenShift pull-secret
 Create and download a pull-secret.
 
@@ -31,7 +34,13 @@ git clone https://github.com/openstack-k8s-operators/ci-framework.git
 ```Bash
 cd ci-framework
 ```
-3. **Create a new VM by running**
+
+4. **Install dependencies**
+```Bash
+make setup_molecule
+```
+
+5. **Create a new VM by running**
 
 Before running the following command, make sure to download a pull-secret file from [here](https://cloud.redhat.com/openshift/create/local) and save it at `~/pull-secret`.
 
@@ -47,19 +56,19 @@ to pass that option/parameter.
 make local_env_create LOCAL_ENV_OPTS="-K -e param_name='param_value' -e @my-custom-file.yml"
 ```
 
-4. **Verify the setup**
+6. **Verify the setup**
 If everything goes as expected, you should see the following message:
 
 ```Bash
  "msg": "You may connect to your lab instance using *ssh cifmw-vm*.
 ```
-5. **Ssh into the VM**
+7. **Ssh into the VM**
 
 ```Bash
 ssh cifmw-vm
 ```
 
-6. **Run the ci-framework**
+8. **Run the ci-framework**
 
 Navigate to the ci-framework folder
 
@@ -71,6 +80,8 @@ Run the ansible command
 ```Bash
 ansible-playbook -e @/home/zuul/src/ci-framework/scenarios/centos-9/local-env.yml deploy-edpm.yml
 ```
+
+ℹ️ You may want to discover other existing scenarios in the `/scenarios` location.
 
 ## Cleaning the local_env VM
 
