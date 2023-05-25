@@ -1,6 +1,0 @@
-- [🛖 Home](Home)
-- [🔒 Requirements](Requirements)
-- [🧭 Quickstart](Quickstart)
-- [🧭 PSI](Creating-PSI--instance)
-- [🔌 Artifacts and Logs](Artifacts-Logs)
-- [🧩 Structure](Structure)
